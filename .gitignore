@@ -1,5 +1,4 @@
 # Python
-Datasets/
 __pycache__/
 Result/
 *.py[cod]
@@ -48,8 +47,13 @@ venv.bak/
 ehthumbs.db
 Thumbs.db
 
+# Datasets: 只跟踪 Datasets/Chaos 下通过 Git LFS 上传的两个 zip，解压后的数据忽略
+Datasets/*
+!Datasets/Chaos/
+Datasets/Chaos/*
+!Datasets/Chaos/*.zip
+
 # Data and models
-Datasets/ # (keep structure but ignore actual data)
 Result/**/*.pth
 Result/**/*.log
 *.pth

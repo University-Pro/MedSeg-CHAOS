@@ -211,7 +211,7 @@ def train_model(model, train_dataset, epochs=300, batch_size=12, learning_rate=1
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Train CHAOS Segmentation Model")
-    parser.add_argument("--base_dir", type=str, default="./datasets/Chaos", help="Path to CHAOS dataset root")
+    parser.add_argument("--base_dir", type=str, default="./Datasets/Chaos", help="Path to CHAOS NPZ dataset root")
     parser.add_argument("--epochs", type=int, default=300, help="Number of epochs to train")
     parser.add_argument("--batch_size", type=int, default=12, help="Batch size for training")
     parser.add_argument("--learning_rate", type=float, default=1e-4, help="Initial learning rate")
@@ -234,8 +234,7 @@ if __name__ == "__main__":
     train_transform = CHAOSTransforms(mode="train")
     
     # 2. 实例化 CHAOS Dataset
-    # db_train = CHAOSMultiModalDataset(base_dir=option.base_dir, split="train", transform=train_transform) # transformer写的有问题，暂时不使用
-    db_train = CHAOSMultiModalDataset(base_dir=option.base_dir, split="train") # 不使用transformer
+    db_train = CHAOSMultiModalDataset(base_dir=option.base_dir, split="train", transform=train_transform)
 
     # 3. 实例化模型
     # model = swin_unet_base(img_size=256, in_chans=3, num_classes=5).to(device) # SwinUNet_Base

@@ -1,0 +1,13 @@
+torch
+numpy
+albumentations
+tqdm
+medpy
+einops
+opencv-python-headless
+torchinfo
+thop
+rich
+pydicom
+SimpleITK
+Pillow

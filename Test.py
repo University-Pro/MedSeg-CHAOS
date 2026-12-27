@@ -82,15 +82,14 @@ def test(args):
 
     # 2. 加载数据
     test_transform = CHAOSTransforms(mode="test")
-    # test_dataset = CHAOSMultiModalDataset(base_dir=args.base_dir, split="test", transform=test_transform)
-    test_dataset = CHAOSMultiModalDataset(base_dir=args.base_dir, split="test")
+    test_dataset = CHAOSMultiModalDataset(base_dir=args.base_dir, split="test", transform=test_transform)
     test_loader = DataLoader(test_dataset, batch_size=1, shuffle=False, 
                              num_workers=os.cpu_count())
     
     logging.info(f"Test dataset size: {len(test_dataset)}")
 
     # 3. 加载模型
-    model = swin_unet_base(img_size=256, in_chans=3, num_classes=5).to(device) # SwinUNet
+    model = swin_unet_base(img_size=256, in_chans=3, num_classes=args.num_classes).to(device) # SwinUNet
     # model = TransUNet(img_dim=256, in_channels=3, out_channels=128, head_num=16, mlp_dim=3072, block_num=12, patch_dim=16, class_num=5).to(device=device) # Transunet_m
     # model = TransUNet(img_dim=256, in_channels=3, out_channels=128, head_num=16, mlp_dim=4096, block_num=24, patch_dim=16, class_num=5).to(device=device) # Transunet_l
     # model = TransUNet(img_dim=256, in_channels=3, out_channels=128, head_num=8, mlp_dim=512, block_num=8, patch_dim=16, class_num=5).to(device=device) # Transunet_s
@@ -188,7 +187,7 @@ def test(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--base_dir", type=str, default="./datasets/Chaos", help="Path to CHAOS dataset")
+    parser.add_argument("--base_dir", type=str, default="./Datasets/Chaos", help="Path to CHAOS NPZ dataset")
     parser.add_argument("--model_path", type=str, default="./result/Pth/model_epoch_300_checkpoint.pth", help="Path to trained model")
     parser.add_argument("--num_classes", type=int, default=5, help="Number of classes including background")
     parser.add_argument("--log_path", type=str, default="./result/test_result.log", help="Path to save test log")
